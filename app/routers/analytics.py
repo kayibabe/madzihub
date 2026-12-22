@@ -30,6 +30,22 @@ router = APIRouter(prefix="/api/analytics", tags=["Analytics"])
 ZONE_COLORS = _tenant.zone_colors
 
 
+class _Zeros:
+    """Read-only record view that returns 0 for NULL numeric fields.
+
+    A NULL in a return means "not entered" (a partial return), but these
+    endpoints sum and average rows, where a NULL must count as nothing instead
+    of raising TypeError. Everything else passes through unchanged.
+    """
+
+    def __init__(self, row: Record):
+        self._row = row
+
+    def __getattr__(self, name: str):
+        value = getattr(self._row, name)
+        return 0 if value is None else value
+
+
 
 # ── shared filter helper ──────────────────────────────────────
 def _filter(q, zones=None, schemes=None, months=None, quarters=None, year=None):
@@ -63,13 +79,15 @@ def kpi_summary(
     if not rows:
         return {"total_records": 0}
 
-    vol   = sum(r.vol_produced  for r in rows)
-    rw    = sum(r.revenue_water for r in rows)
-    nrw_v = sum(r.nrw           for r in rows)
-    cash  = sum(r.cash_collected for r in rows)
-    billed= sum(r.amt_billed    for r in rows)
-    opex  = sum(r.op_cost       for r in rows)
-    conn  = sum(r.new_connections for r in rows)
+    # NULL means "not entered" (a partial return), so aggregate it as 0 rather than crashing.
+    n = lambda v: v or 0  # noqa: E731
+    vol   = sum(n(r.vol_produced)  for r in rows)
+    rw    = sum(n(r.revenue_water) for r in rows)
+    nrw_v = sum(n(r.nrw)           for r in rows)
+    cash  = sum(n(r.cash_collected) for r in rows)
+    billed= sum(n(r.amt_billed)    for r in rows)
+    opex  = sum(n(r.op_cost)       for r in rows)
+    conn  = sum(n(r.new_connections) for r in rows)
 
     # Active customers & debtors: latest snapshot per scheme
     # Smart selection: prefer rows with actual data over empty stub rows,
@@ -88,18 +106,18 @@ def kpi_summary(
             latest_dbt[k] = r
     lv_stock  = [latest_data.get(k, latest_any[k]) for k in latest_any]
     lv_debtor = [latest_dbt.get(k, latest_any[k])  for k in latest_any]
-    active  = sum(max(0, r.active_customers) for r in lv_stock)
-    debtors = sum(max(0, r.total_debtors)   for r in lv_debtor)
+    active  = sum(max(0, n(r.active_customers)) for r in lv_stock)
+    debtors = sum(max(0, n(r.total_debtors))   for r in lv_debtor)
 
-    chem   = sum(r.chem_cost   for r in rows)
-    power  = sum(r.power_cost  for r in rows)
-    sales  = sum(r.total_sales     for r in rows)
-    svc    = sum(r.service_charge  for r in rows)
-    meter  = sum(r.meter_rental    for r in rows)
+    chem   = sum(n(r.chem_cost)   for r in rows)
+    power  = sum(n(r.power_cost)  for r in rows)
+    sales  = sum(n(r.total_sales)     for r in rows)
+    svc    = sum(n(r.service_charge)  for r in rows)
+    meter  = sum(n(r.meter_rental)    for r in rows)
     # Stuck meters: latest snapshot per scheme
-    stuck  = sum(max(0, r.stuck_meters) for r in latest_any.values())
+    stuck  = sum(max(0, n(r.stuck_meters)) for r in latest_any.values())
     # Population served: latest snapshot per scheme
-    pop    = sum(max(0, r.pop_supplied) for r in latest_any.values())
+    pop    = sum(max(0, n(r.pop_supplied)) for r in latest_any.values())
     # Supply hours: average across schemes that reported > 0
     sh_vals = [r.supply_hours for r in rows if r.supply_hours and r.supply_hours > 0]
     supply_avg = sum(sh_vals) / len(sh_vals) if sh_vals else 0
@@ -139,10 +157,10 @@ def monthly_pivot(
 ) -> List[Dict[str, Any]]:
     """Returns one dict per month in FY order with summed/latest metrics."""
 
-    rows = _filter(
+    rows = [_Zeros(r) for r in _filter(
         db.query(Record), csv_list(zones), csv_list(schemes),
         None, csv_list(quarters), year
-    ).all()
+    ).all()]
 
     # Group by month
     by_month: Dict[str, List[Record]] = defaultdict(list)
@@ -226,10 +244,10 @@ def by_zone(
     db: Session = Depends(get_db),
 ) -> List[Dict[str, Any]]:
 
-    rows = _filter(
+    rows = [_Zeros(r) for r in _filter(
         db.query(Record), csv_list(zones), csv_list(schemes),
         csv_list(months), csv_list(quarters), year
-    ).all()
+    ).all()]
 
     zone_data: Dict[str, List[Record]] = defaultdict(list)
     for r in rows:
@@ -291,10 +309,10 @@ def by_scheme(
     db: Session = Depends(get_db),
 ) -> List[Dict[str, Any]]:
 
-    rows = _filter(
+    rows = [_Zeros(r) for r in _filter(
         db.query(Record), csv_list(zones), csv_list(schemes),
         csv_list(months), csv_list(quarters), year
-    ).all()
+    ).all()]
 
     sch_data: Dict[str, List[Record]] = defaultdict(list)
     for r in rows:
