@@ -7,6 +7,9 @@ rem MadziHub starts its own code (never a hard-coded path).
 cd /d "%~dp0"
 set "APP_DIR=%CD%"
 
+rem This installation's tenant (April fiscal year, MWK).
+if not defined MADZI_TENANT set "MADZI_TENANT=adaptive"
+
 rem Port: first argument, else MADZI_PORT, else 8000.   e.g.  start.bat 8001
 set "PORT=%~1"
 if not defined PORT set "PORT=%MADZI_PORT%"

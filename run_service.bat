@@ -2,6 +2,9 @@
 REM Run from this script's own folder, so each copy of MadziHub starts itself.
 cd /d "%~dp0"
 
+rem This installation's tenant (April fiscal year, MWK).
+if not defined MADZI_TENANT set "MADZI_TENANT=adaptive"
+
 if not exist logs mkdir logs
 
 REM Use the project's virtual environment when there is one.
