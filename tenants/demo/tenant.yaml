@@ -13,8 +13,8 @@ branding:
   primary_color: '#142E49'
   accent_color: '#16A9A8'
 currency:
-  code: USD
-  symbol: $
+  code: MWK
+  symbol: MK
   decimals: 0
 locale: en
 timezone: UTC

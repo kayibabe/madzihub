@@ -16,7 +16,7 @@ DEMO_ZONES = {"North": ["Lakeview", "Hillside"], "Central": ["Market"], "South":
 # Test-only April-start tenant with a non-USD currency (tests/fixtures/tenants/riverbend).
 RIVERBEND = str(Path(__file__).parent / "fixtures" / "tenants" / "riverbend" / "tenant.yaml")
 # Names from the utility MadziHub started as; none may reach a rendered page.
-LEGACY_NAMES = ("SRWB", "srwb", "MWK", "'MK ", "Liwonde", "Mangochi", "Mulanje", "Ngabu",
+LEGACY_NAMES = ("SRWB", "srwb", "Liwonde", "Mangochi", "Mulanje", "Ngabu",
                 "Zomba", "Southern Region", "Malawi")
 
 
@@ -138,8 +138,8 @@ class RenderedAssetTests(unittest.TestCase):
         self.assertEqual(_comparators(js)["nrw_pct"]["good"], 27.0)
         self.assertIn('const ALL_FY_MONTHS=["July",', js)
         self.assertIn('"North": "#0f766e"', js)
-        # The USD "$" symbol survives, escaped so it can never open a ${...} substitution.
-        self.assertIn("'\\u0024 '", js)
+        # The MWK "MK" symbol survives (the demo tenant's currency).
+        self.assertIn("'MK '", js)
         _assert_valid_js(self, js)
 
     def test_tenant_logo_switches_to_tenant_branding(self):
@@ -189,7 +189,7 @@ class DemoTenantTests(unittest.TestCase):
                 self.assertEqual(c.get("/api/config").status_code, 401)
 
                 cfg = c.get("/api/config", headers=h).json()
-                self.assertEqual(cfg["currency"]["code"], "USD")
+                self.assertEqual(cfg["currency"]["code"], "MWK")
                 self.assertEqual(cfg["fiscal_year"]["months"][0], "July")
                 self.assertEqual(cfg["hierarchy"]["levels"][0]["label"], "Region")
                 self.assertFalse(cfg["ai_enabled"])
@@ -223,7 +223,6 @@ class DemoTenantTests(unittest.TestCase):
                 self.assertIn("3 Regions", html)
                 for p in PLACEHOLDERS:
                     self.assertNotIn(p, html)
-                self.assertNotIn("MWK", html)
                 self.assertNotIn("__ORG_SHORT__", html)
 
                 nrw = c.get("/api/panels/nrw?year=2025", headers=h).json()

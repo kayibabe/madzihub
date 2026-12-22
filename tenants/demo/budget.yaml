@@ -1,7 +1,7 @@
 # MadziHub demo budget: fictional figures for the MadziHub demo tenant.
 # Loaded by scripts/seed_fiscal_years.py. Years are fiscal-year END years
 # (July start, so 2027 = July 2026 - June 2027). Monetary lines are in the
-# tenant currency (USD) unless a unit is given.
+# tenant currency (MWK) unless a unit is given.
 fiscal_years:
   first: 2022
   current: 2027
@@ -9,22 +9,22 @@ fiscal_years:
 
 budgets:
   2027:
-    tariff_per_m3: 1.40
+    tariff_per_m3: 2450
     lines:
       # Revenue
-      - {category: water_sales,       value: 4116000}
-      - {category: service_charges,   value: 180000}
-      - {category: meter_rental,      value: 95000}
-      - {category: total_revenue,     value: 4520000}
+      - {category: water_sales,       value: 7203000000}
+      - {category: service_charges,   value: 315000000}
+      - {category: meter_rental,      value: 166250000}
+      - {category: total_revenue,     value: 7910000000}
       # Operating costs
-      - {category: electricity,       value: 610000}
-      - {category: chemicals,         value: 240000}
-      - {category: fuel,              value: 130000}
-      - {category: pipeline_maint,    value: 175000}
-      - {category: plant_veh_total,   value: 1480000}
-      - {category: salaries,          value: 1350000}
-      - {category: wages,             value: 210000}
-      - {category: total_expenditure, value: 4390000}
+      - {category: electricity,       value: 1067500000}
+      - {category: chemicals,         value: 420000000}
+      - {category: fuel,              value: 227500000}
+      - {category: pipeline_maint,    value: 306250000}
+      - {category: plant_veh_total,   value: 2590000000}
+      - {category: salaries,          value: 2362500000}
+      - {category: wages,             value: 367500000}
+      - {category: total_expenditure, value: 7682500000}
       - {category: field_opex_share,  value: 0.45,    unit: ratio, notes: "Operating-site share of plant, vehicle and salary budget"}
       # Operational targets
       - {category: vol_produced,      value: 4200000, unit: m3}

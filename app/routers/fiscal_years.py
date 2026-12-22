@@ -178,7 +178,7 @@ def update_fiscal_year(
 def upsert_budget_lines(
     year: int,
     lines: list[dict] = Body(..., examples=[[
-        {"category": "water_sales", "value": 4_800_000, "unit": "USD"},
+        {"category": "water_sales", "value": 4_800_000, "unit": "MWK"},
         {"category": "vol_produced", "value": 4_200_000, "unit": "m3"},
     ]]),
     db: Session = Depends(get_db),

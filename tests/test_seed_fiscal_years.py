@@ -49,12 +49,12 @@ class SeedFiscalYearsTests(unittest.TestCase):
                 self.assertEqual(years[2028].status, "future")
                 # July-start tenant: dates follow the tenant calendar, not April.
                 self.assertEqual((years[2027].start_date, years[2027].end_date), ("2026-07-01", "2027-06-30"))
-                self.assertEqual(years[2027].tariff_per_m3, 1.4)
+                self.assertEqual(years[2027].tariff_per_m3, 2450)
 
                 lines = {b.category: b for b in db.query(database.BudgetLine).filter_by(year=2027)}
-                self.assertEqual(lines["water_sales"].unit, "USD")        # money lines default to the tenant currency
+                self.assertEqual(lines["water_sales"].unit, "MWK")        # money lines default to the tenant currency
                 self.assertEqual(lines["vol_produced"].unit, "m3")
-                self.assertEqual((lines["tariff_per_m3"].value, lines["tariff_per_m3"].unit), (1.4, "USD/m3"))
+                self.assertEqual((lines["tariff_per_m3"].value, lines["tariff_per_m3"].unit), (2450, "MWK/m3"))
                 self.assertEqual(db.query(database.BudgetLine).filter_by(year=2027, category="water_sales").count(), 1)
                 shares = db.query(database.BudgetZoneShare).filter_by(year=2027).all()
                 self.assertAlmostEqual(sum(s.rev_share for s in shares), 1.0)
@@ -73,7 +73,7 @@ class SeedFiscalYearsTests(unittest.TestCase):
             out = _quiet(seed.seed, refresh_fy=2027)
             self.assertIn("cleared FY2027", out)
             db = database.SessionLocal()
-            self.assertEqual(db.query(database.BudgetLine).filter_by(year=2027, category="water_sales").one().value, 4_116_000)
+            self.assertEqual(db.query(database.BudgetLine).filter_by(year=2027, category="water_sales").one().value, 7_203_000_000)
             db.close()
 
     def test_tenant_without_budget_file_is_skipped(self):

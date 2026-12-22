@@ -90,7 +90,7 @@
       "Audit supply hours reporting for data quality issues"
      ],
      "category": "operations",
-     "detail": "11,450 meters are stuck (127.8% of 8,962 metered connections). Estimated monthly billing at risk: approx USD 0.0M.",
+     "detail": "11,450 meters are stuck (127.8% of 8,962 metered connections). Estimated monthly billing at risk: approx MWK 0.0M.",
      "metric": "stuck_meters",
      "severity": "warning",
      "title": "Stuck Meters — 127.8% of metered connections (11,450 meters)",

@@ -22,9 +22,9 @@
     "direction": "on_budget",
     "iwa_pi": "Op39/Ee1",
     "metric": "Electricity / Power",
-    "note": "Scheme power only. Budget $ 0.",
+    "note": "Scheme power only. Budget MK 0.",
     "scope": "field",
-    "unit": "USD",
+    "unit": "MWK",
     "variance": 0.0,
     "variance_pct": null
    },
@@ -34,9 +34,9 @@
     "direction": "on_budget",
     "iwa_pi": "Op34",
     "metric": "Water Treatment Chemicals",
-    "note": "Scheme chemicals only. Budget $ 0.",
+    "note": "Scheme chemicals only. Budget MK 0.",
     "scope": "field",
-    "unit": "USD",
+    "unit": "MWK",
     "variance": 0.0,
     "variance_pct": null
    },
@@ -46,9 +46,9 @@
     "direction": "on_budget",
     "iwa_pi": "",
     "metric": "Fuel",
-    "note": "Operating fuel only. Budget $ 0. DB capture may be incomplete.",
+    "note": "Operating fuel only. Budget MK 0. DB capture may be incomplete.",
     "scope": "field",
-    "unit": "USD",
+    "unit": "MWK",
     "variance": 0.0,
     "variance_pct": null
    },
@@ -60,7 +60,7 @@
     "metric": "Employee Costs",
     "note": "Database covers scheme staff only. Corporate budget includes full establishment.",
     "scope": "field",
-    "unit": "USD",
+    "unit": "MWK",
     "variance": 0.0,
     "variance_pct": null
    },
@@ -72,7 +72,7 @@
     "metric": "Operating Expenditure",
     "note": "Operating-site portion estimated at 45% of the corporate plant, vehicle, and salaries budget (budget line field_opex_share).",
     "scope": "field",
-    "unit": "USD",
+    "unit": "MWK",
     "variance": 0.0,
     "variance_pct": null
    }
@@ -692,9 +692,9 @@
     "direction": "on_budget",
     "iwa_pi": "Fi1/IBNET Revenue",
     "metric": "Water Sales (Tariff Revenue)",
-    "note": "No tariff configured; realised average $ 0.00/m³ billed. All variance = volume effect.",
+    "note": "No tariff configured; realised average MK 0.00/m³ billed. All variance = volume effect.",
     "scope": "full",
-    "unit": "USD",
+    "unit": "MWK",
     "variance": 0.0,
     "variance_pct": null
    },
@@ -706,7 +706,7 @@
     "metric": "Service Charges",
     "note": "Fixed connection/standing charges.",
     "scope": "full",
-    "unit": "USD",
+    "unit": "MWK",
     "variance": 0.0,
     "variance_pct": null
    },
@@ -718,7 +718,7 @@
     "metric": "Meter Rental",
     "note": "",
     "scope": "full",
-    "unit": "USD",
+    "unit": "MWK",
     "variance": 0.0,
     "variance_pct": null
    },
@@ -730,7 +730,7 @@
     "metric": "Cash Collected",
     "note": "Vs 90% IBNET collection rate benchmark applied to water budget.",
     "scope": "full",
-    "unit": "USD",
+    "unit": "MWK",
     "variance": 0.0,
     "variance_pct": null
    }
